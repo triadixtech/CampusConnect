@@ -63,6 +63,11 @@ app.get('/api/messages/:channel', async (req, res) => {
     }
 });
 
+// Root route to verify backend is running
+app.get('/', (req, res) => {
+    res.send('CampusConnect Backend API is running successfully!');
+});
+
 // Socket.io for Real-Time Messages
 io.on('connection', (socket) => {
     console.log('New client connected:', socket.id);
